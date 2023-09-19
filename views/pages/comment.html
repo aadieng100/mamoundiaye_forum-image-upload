@@ -1,0 +1,159 @@
+{{template "layout" .}}
+{{ define "content"}}
+    <main class="main-home">
+        {{ if .IsAuth}}
+        <section class="sc-user-info">
+            <div class="profil">
+                <a href="/user">
+                    <div class="profil-photo"> <img
+                            src="//ui-avatars.com/api/?name={{.User.FirthName}} {{.User.LastName}}&size=100&rounded=true&color=fff&background=random"
+                            alt=""></div>
+                </a>
+                <p class="user-name">{{.User.FirthName}} {{.User.LastName}}</p>
+                <div class="dcn-btn">
+                    <a href="/logout">Disconnet </a href="">
+                </div>
+            </div>
+        </section>
+        {{ end}}
+        <section class="sc-post">
+            <div class="posts pc">
+                <div class="post-teaser">
+                    <div class="head">
+                        <div class="ctn">
+                            <div class="img">
+                                <img src="//ui-avatars.com/api/?name={{.Datas.Poster.Username}}&size=90&rounded=true&color=fff&background=random" alt="">
+                            </div>
+                            <div class="nm-tm">
+                                <p>{{.Datas.Poster.Username}}</p>
+                                <!-- <p class="cm-time"> {{ .Datas.OnePost.Date.Format "01-02 15:04:05"}} ago ago</p> -->
+                            </div>
+                        </div>
+                        <div class="feather">
+                            <!-- {{ .Cats }} -->
+                        </div>
+                    </div>
+                    <div class="text-area">
+                        <p class="cmt-title" > <a href="#">
+                         
+                            {{ .Datas.OnePost.Title }}
+                         
+                        </a>
+                        <div class="imagepost">
+                            <img src="/static/img/posts/{{.Datas.OnePost.Image}}" alt="">
+                          </div>
+                    </p>
+                        <p class="cmt">
+                            {{ .Datas.OnePost.Content }}
+                        </p>
+                    </div>
+                    <div class="submenu">
+                        <div class="sb-tags">
+                            <div class="sb-tags-l like" onclick="Appreciation({{.Datas.OnePost.ID}},1,0) ">
+                                <div><img src="/static/img/icones/Heart.svg" alt=""></div>
+                                <div id="like{{.Datas.OnePost.ID}}">{{.Datas.Nbrlike}}</div>
+                            </div>
+                            <div class="sb-tags-l" onclick="Appreciation({{.Datas.OnePost.ID}},0,1) ">
+                                <div id="dislike{{.Datas.OnePost.ID}}">{{.Datas.NbrDislike}}</div>
+                                <div>💔</div>
+                            </div>
+                        </div>
+                        <!-- <div class="activity">
+                            <div><img src="./icones/message-square.svg" alt=""></div>
+                            <div>15</div>
+                        </div> -->
+                    </div>
+                    <div class="cmts-ct">  <!-- frame 20 -->
+                        
+                        {{ range .Comments}}
+                        <div class="cmt-ct"> <!-- frame 21-->
+                            <div class="usr-cmt-photo"><img src="//ui-avatars.com/api/?name={{.Username}}&size=90&rounded=true&color=fff&background=random" alt=""></div> <!-- ava -->
+                            <div class="comment"> <!-- frame 22-->
+                                <div class="cmt-head">
+                                    <p>{{.Username}}</p>
+                                    <!-- <p class="cm-time">{{.Date.Format "01-02 15:04:05" }} ago</p> -->
+                                </div>
+                                
+                                <div class="cmt-text">
+                                    <p class="cmt">
+                                        {{slice .Content }}
+                                    </p>
+                                </div>
+                                <div class="sb-tags">
+                                    <div class="sb-tags-l like" onclick="CommentAppre({{.ID}},1,0) ">
+                                        <div><img src="/static/img/icones/Heart.svg" alt=""></div>
+                                        <div id="likecom{{.ID}}">{{.Like}}</div>
+                                    </div>
+                                    <div class="sb-tags-l" onclick="CommentAppre({{.ID}},0,1) ">
+                                        <div id="dislikecom{{.ID}}">{{.Dislike}}</div>
+                                        <div>💔</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        {{end}}
+                        
+                    </div>
+                    {{ if .IsAuth}}
+                        <div class="new-comment">
+                            <form action="/comment-register" method="post">
+                                <input type="hidden" name="post_id" value="{{.Datas.OnePost.ID}}">
+                                <input class="nc-ct" type="text" name="comment" required  min="3" placeholder="write your comment here...">
+                                <div class="nc-cm-btn-p">
+                                </br>
+                                    <button class="submit-btn" type="submit">envoyer</button>
+                                </div>
+                            </form>
+                        </div>
+                    {{end}}
+                </div>
+            </div>
+        </section>
+    </main>
+    <script>
+        function CommentAppre(com_id,like,dislike) {
+            // let Dcom_id = com_id
+            let Auth={{ .IsAuth }};
+            let user_id={{.User.Id}}
+
+            let likeput="likecom"+com_id
+            let dislikiput="dislikecom"+com_id
+
+            let likebtn=document.getElementById(likeput)
+            let dislikebtn=document.getElementById(dislikiput)
+            if (Auth) {
+                var xhr = new XMLHttpRequest();
+                let formData=new FormData()
+                formData.append("user_id",user_id)
+                formData.append("com_id",com_id)
+                formData.append("like",like)
+                formData.append("dislike",dislike)
+
+                xhr.open('POST', '/comment_like',true);
+                xhr.onload = function () {
+                    var response = JSON.parse(xhr.responseText);
+                    if (xhr.status === 200) {
+                        alertmessage="appreciation enregistrer"
+                        console.log(response)
+                        likebtn.innerHTML=response.Likes
+                        dislikebtn.innerHTML=response.Dislike
+                    }else{
+                        alertmessage.innerHTML=response.error
+                        ModalAlert()
+                    }
+                };
+                xhr.send(formData);
+            } else {
+                ModalAlert()
+            }
+            console.log()
+        }
+        function ModalAlert(){
+            let alertModal=document.getElementById("alert")
+            alertModal.style.display="flex"
+                setTimeout(() => {
+                    alertModal.style.display="none"
+                }, 5000)
+        }
+    </script>
+{{ end }}
