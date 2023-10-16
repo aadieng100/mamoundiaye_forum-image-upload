@@ -163,7 +163,7 @@ font-weight: 500;
     right: 30%;
     background-color: #0e1a2b;
     width: 44vw;
-    height: 500px;
+    height: 600px;
     margin: 0;
     border-radius: 15px;
     align-items: center;
@@ -899,3 +899,120 @@ input[type="text"] {
     }
   }
   
+
+
+  /* Responsive menu burger */
+  #onpen-menu,.mobile-nav{
+    display: none;
+    visibility: hidden;
+  }
+
+  @media screen and (max-width: 1300px) {
+    .user-ac >div {
+        background: rgba(255, 255, 255, 0.04);
+        width: 17vw;
+        padding: 20px;
+    }
+  }
+@media screen and (max-width: 1150px) {
+    .user-ac {
+        margin-top: 2vw;
+    }
+    .cmt {
+        overflow-wrap: break-word;
+    }
+    .links {
+        margin: 0;
+    }
+    .main-header{
+        padding: 0;
+    } 
+    .profil {
+        margin-left: 13vw;
+    }
+    .sc-user-info {
+        display: none;
+        visibility: hidden;
+    }
+    .user-ac >div {
+        width: 79vw;
+    }
+    .mobile-nav,
+    #onpen-menu {
+        display: block;
+        visibility: visible;
+    }
+
+    .mobile-nav {
+        color: white;
+        position: fixed;
+        z-index: 2;
+        left: 0;
+        top: 0;
+        height: 100%;
+        width: 100%;
+        backdrop-filter: blur(8px);
+        margin-left: -100%;
+        transition: all 0.5s ease;
+    }
+
+    #closebtn {
+        position: absolute;
+        color: white;
+        right: 3vw;
+        top: 3vw;
+        font-size: xx-large;
+        font-weight: bold;
+    }
+
+    .menu-mobile {
+        font-size: 4vw;
+        font-weight: 700;
+        line-height: 2.4;
+        padding-top: 5vw;
+        text-align: center;
+        position: absolute;
+    }
+
+    #onpen-menu {
+        position: absolute;
+        top: 0;
+        left: 1vw;
+        margin-top: 4.5vw;
+        background-color: #013e52;
+        border-radius: 0.5vw;
+    }
+
+    .burger-menu>span {
+        border-top: 3px #0c0c0c solid;
+        display: block;
+        width: 4vw;
+        margin: 1vw;
+    }
+
+    .burger-menu {
+        border: 1.2vw #013e52 solid;
+        border-radius: 0.4vw;
+        display: block;
+    }
+}
+
+@media screen and (max-width: 450px) {
+    .head{
+        display: block;
+    }
+    .ctn{
+        align-items: center;
+    }
+    .cmt-title {
+        overflow-wrap: break-word;
+        font-size: 15px;
+        font-size: 16px;
+    }
+    .imagepost>img {
+        width: 40vw;
+    }
+    .footer{
+        display: block;
+    }
+}

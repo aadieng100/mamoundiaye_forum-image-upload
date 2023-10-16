@@ -11,12 +11,20 @@
     
     <header>
         <div class="main-header">
+            {{ if .IsAuth}}
+                <a id="onpen-menu">
+                    <span class="burger-menu">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </span>
+                </a>
+            {{end}}
             <div class="logo" >
                 <a href="/">     
                     <img src="/static/img/LOGO.png"  alt="bg-image">
                 </a>
             </div>
-           
             <div class="links">
                 {{ if .IsAuth}}
                 <a href="/logout" class="logout">Logout</a>
@@ -26,6 +34,31 @@
                 {{end}}
             </div>
         </div>
+        {{ if .IsAuth}}
+            <div class="mobile-nav" id="onclick-mobile-btn">
+                <a id="closebtn">X</a>
+                <section class="sc-user-info">
+                    <div class="profil">
+                        <a href="/user">
+                            <div class="profil-photo"> <img
+                                    src="//ui-avatars.com/api/?name={{.User.FirthName}} {{.User.LastName}}&size=100&rounded=true&color=fff&background=random"
+                                    alt=""></div>
+                        </a>
+                        <p class="user-name">{{.User.FirthName}} {{.User.LastName}}</p>
+                        <div class="dcn-btn">
+                            <a href="/logout">Disconnet </a href="">
+                        </div>
+                    </div>
+                    <div class="user-ac">
+                        <div id="show-modal" style="cursor:pointer;">New Post</div>
+                    
+                        <div><a href="/created">Created posts</a></div>
+                        <div><a href="/liked">Liked posts</a></div>
+
+                    </div>
+                </section>
+            </div>
+        {{end}}
     </header>
     {{template "content" .}}
 </section>

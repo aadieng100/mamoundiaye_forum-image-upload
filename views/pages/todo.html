@@ -1,73 +1,117 @@
-<details>
-        <summary>Categories</summary>
-        <ul>
-            <li>
-                <label><input type="checkbox" name="fc" value="red" checked />Red</label>
-            </li>
-        </ul>
-</details>
-https://codesandbox.io/s/user-account-dropdown-menu-n7t6q
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles.css">
+    <title>Image Upload Popup</title>
+</head>
+<body>
+    <button id="uploadBtn">Upload Image</button>
+
+    <div id="popup" class="popup">
+        <div class="popup-content">
+            <span class="close" id="closeBtn">&times;</span>
+            <h2>Upload Image</h2>
+            <form id="imageForm" enctype="multipart/form-data">
+                <input type="file" id="imageInput" accept="image/*" />
+                <button type="submit">Submit</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+<script>
+    const uploadBtn = document.getElementById('uploadBtn');
+const popup = document.getElementById('popup');
+const closeBtn = document.getElementById('closeBtn');
+
+uploadBtn.addEventListener('click', () => {
+    popup.style.display = 'block';
+});
+
+closeBtn.addEventListener('click', () => {
+    popup.style.display = 'none';
+});
+
+window.addEventListener('click', (event) => {
+    if (event.target === popup) {
+        popup.style.display = 'none';
+    }
+});
+
+</script>
 <style>
-fieldset {
-    border: none;
-}
-fieldset > label {
-    display: inline-block;
-    width: 100px;
-    font-weight: bold;
-    vertical-align: top;
-    font-size: 1rem;
-    line-height: 28px;
-}
-fieldset > label::after {
-    content: ":";
-}
-select,
-details {
-    display: inline-block;
-    width: 250px;
-    background-color: white;
-    cursor: pointer;
-}
-select,
-summary {
-    border: 1px solid var(--lt-gray);
-    border-collapse: collapse;
-    border-radius: 4px;
-    padding: 4px;
-    width: 250px;
-    background-color: white;
-    cursor: pointer;
-}
-details[open] > summary::marker {
-    color: var(--blue);
-}
-select:focus,
-summary:focus,
-summary:active {
-    box-shadow: 0 0 5px 1px var(--blue);
+    body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    margin: 0;
+    font-family: Arial, sans-serif;
 }
 
-ul {
-    list-style: none;
-    margin: 0px;
-    padding: 0px;
-    margin-top: 2px;
-    border: 1px solid var(--dk-gray);
-    box-shadow: 0 0 5px 1px var(--lt-gray);
-}
-li {
-    margin: 0px;
-    padding: 0px;
-}
-li > label {
-    cursor: pointer;
-    display: inline-block;
+.popup {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
     width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgb(0,0,0);
+    background-color: rgba(0,0,0,0.4);
+    padding-top: 60px;
 }
-li > label:hover,
-li > label:has(input:checked) {
-    background-color: var(--dk-gray);
-    color: white;
+
+.popup-content {
+    background-color: #fefefe;
+    margin: 5% auto;
+    padding: 20px;
+    border: 1px solid #888;
+    width: 80%;
 }
+
+.close {
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.close:hover,
+.close:focus {
+    color: black;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+#uploadBtn {
+    padding: 10px 20px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+#uploadBtn:hover {
+    background-color: #ddd;
+}
+
+#imageForm input[type=file] {
+    display: block;
+    margin-bottom: 10px;
+}
+
+#imageForm button {
+    padding: 10px 20px;
+    font-size: 16px;
+}
+
+#imageForm button:hover {
+    background-color: #ddd;
+}
+
 </style>
