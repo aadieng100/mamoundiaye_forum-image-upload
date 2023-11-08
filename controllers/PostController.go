@@ -4,6 +4,7 @@ import (
 	"fmt"
 	helper "forum/helpers"
 	"forum/models"
+	"image"
 	"io"
 	"net/http"
 	"os"
@@ -12,7 +13,7 @@ import (
 )
 
 func Posts(w http.ResponseWriter, r *http.Request) {
-
+	Datas.ErrorLog=""
 	ok, ErrorPage := helper.CheckRequest(r, "/post", "post")
 	if !ok {
 		helper.ErrorPage(w, ErrorPage)
@@ -32,10 +33,11 @@ func Posts(w http.ResponseWriter, r *http.Request) {
 
 	file, header, errfile := r.FormFile("postimage")
 	user_id, errtu := strconv.Atoi(r.FormValue("user_id"))
-
-	if errfile != nil  || errtu != nil  {
+	_,_,errimageDecoder:= image.Decode(file)
+	if errfile != nil  || errtu != nil || errimageDecoder!=nil {
 		fmt.Println(errfile)
 		fmt.Println(errtu)
+		fmt.Println(errimageDecoder)
 		helper.ErrorPage(w, http.StatusBadRequest)
 		return
 	}
@@ -79,6 +81,7 @@ func Posts(w http.ResponseWriter, r *http.Request) {
 	}
 
 	http.Redirect(w, r, "/", 302)
+	
 }
 
 func Post(w http.ResponseWriter, r *http.Request) {

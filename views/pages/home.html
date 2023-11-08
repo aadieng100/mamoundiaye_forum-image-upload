@@ -433,6 +433,7 @@ li > label:has(input:checked) {
 
     </main>
     {{ if .IsAuth}}
+
     <div class="modal-main-f" id="modal-f">
         <div class="modal">
             <div class="modal-header">
@@ -448,6 +449,7 @@ li > label:has(input:checked) {
                 </a>
             </div>
               <form action="/post" enctype="multipart/form-data" method="post" class="form-modal">
+                
                 <input type="hidden" name="user_id" value="{{.User.Id }}">
         
                 <div class="input-form-m">
@@ -486,42 +488,7 @@ li > label:has(input:checked) {
         </div>
     </div>
 
-    <!-- <form action="/post" enctype="multipart/form-data" method="post" class="form-modal">
-      <input type="hidden" name="user_id" value="{{.User.Id }}">
-      <div class="input-form-m">
-          <p>
-              <label for="title-form">Title</label>
-          </p>
-          <input type="text" name="title" placeholder="title" required id="title-form">
-      </div>
-      <div class="box" style="width:200px;">
-        <details>
-            <summary>Categories</summary>
-            <ul>
-                <li>
-                  {{ range .Cats.Cat }}
-                  <label><input type="checkbox" name="cat" value="{{ .ID }}" />{{ .Name }}</label>
-                  {{end}}
-                </li>
-            </ul>
-        </details>
-      </div>
-      <div style="display: flex; justify-content: space-around;">
-        <input type="file" name="postimage" id="postimage" onchange="ValideFile()">
-        <br>
-        <p id="errormessage" style="display: none; color: red;">{{.ErrorLog}}  </p>
-          <div id="img" >
-          
-          </div>
-      </div>
-      <div class="input-form-m">
-          <p>
-              <label for="content-form">Content</label>
-          </p>
-          <textarea required name="content" id="content-form" cols="30" rows="10"></textarea>
-      </div>
-      <button id="submitbtn" class="post-submit" type="submit">Post</button>
-  </form> -->
+  
     <style>
       .form-modal {
           max-width: 550px;
