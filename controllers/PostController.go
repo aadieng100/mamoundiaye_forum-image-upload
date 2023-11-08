@@ -4,22 +4,22 @@ import (
 	"fmt"
 	helper "forum/helpers"
 	"forum/models"
-	"image"
 	"io"
 	"net/http"
 	"os"
 	"strconv"
+	"strings"
 	"time"
 )
 
 func Posts(w http.ResponseWriter, r *http.Request) {
-	Datas.ErrorLog=""
+	Datas.ErrorLog = ""
 	ok, ErrorPage := helper.CheckRequest(r, "/post", "post")
 	if !ok {
 		helper.ErrorPage(w, ErrorPage)
 		return
 	}
-	errf := r.ParseMultipartForm(1024*1024*23)
+	errf := r.ParseMultipartForm(1024 * 1024 * 23)
 	if errf != nil {
 		fmt.Println(errf)
 		helper.ErrorPage(w, 500)
@@ -33,40 +33,52 @@ func Posts(w http.ResponseWriter, r *http.Request) {
 
 	file, header, errfile := r.FormFile("postimage")
 	user_id, errtu := strconv.Atoi(r.FormValue("user_id"))
-	_,_,errimageDecoder:= image.Decode(file)
-	if errfile != nil  || errtu != nil || errimageDecoder!=nil {
+
+	buffer := make([]byte, 512)
+	_, er := file.Read(buffer)
+	if er != nil {
+		fmt.Println(er)
+		helper.ErrorPage(w, 500)
+		return
+	}
+	file.Seek(0, 0)
+
+	contentType := http.DetectContentType(buffer)
+	ImgExt:=strings.Split(header.Filename,".")
+	VAlinotdImg:=len(ImgExt)<=1 || !CheckExtension(ImgExt[len(ImgExt)-1]) || len(strings.Split(contentType,"/")[0])<=0 || strings.Split(contentType,"/")[0]  != "image"
+	fmt.Println(contentType)
+	fmt.Println(VAlinotdImg)
+
+	if errfile != nil || errtu != nil || VAlinotdImg{
 		fmt.Println(errfile)
 		fmt.Println(errtu)
-		fmt.Println(errimageDecoder)
 		helper.ErrorPage(w, http.StatusBadRequest)
 		return
 	}
-	if float64(header.Size/1000000) >= 20.00  {
-		Datas.ErrorLog="revoire taille du fichier"
+	if float64(header.Size/1000000) >= 20.00 {
+		Datas.ErrorLog = "revoire taille du fichier"
 		return
 	}
 
 	errforc := os.MkdirAll("./static/img/posts", os.ModePerm)
-	imagename:=fmt.Sprintf("%d-%s", time.Now().UnixNano(), header.Filename)
-	dst, errcre := os.Create(fmt.Sprintf("./static/img/posts/%s",imagename))
-	if errforc != nil || errcre!=nil{
+	imagename := fmt.Sprintf("%d-%s", time.Now().UnixNano(), header.Filename)
+	dst, errcre := os.Create(fmt.Sprintf("./static/img/posts/%s", imagename))
+
+	if errforc != nil || errcre != nil {
 		helper.ErrorPage(w, 500)
 		return
 	}
-	
-	_,errcopy:=io.Copy(dst,file)
-	if errcopy!=nil{
+	_, errcopy := io.Copy(dst, file)
+	if errcopy != nil {
 		helper.ErrorPage(w, 500)
 		return
 	}
+
 	var erri error
-	
 	if len(PostTitle) > 0 && len(cat) > 0 && len(content) > 0 {
-
 		if errrr == nil && errtu == nil {
-			erri = post.InsertPost(DB, PostTitle, content,imagename, user_id, catids)
+			erri = post.InsertPost(DB, PostTitle, content, imagename, user_id, catids)
 		}
-
 		if erri != nil || errrr != nil || errtu != nil {
 			fmt.Println(erri)
 			fmt.Println(errrr)
@@ -74,14 +86,10 @@ func Posts(w http.ResponseWriter, r *http.Request) {
 			helper.ErrorPage(w, 404)
 			return
 		}
-	}else{
-		fmt.Println( len(PostTitle) > 0 ,len(cat) > 0 ,len(content) )
-		fmt.Printf("veillerremplir tous les champs")
-		Datas.ErrorLog="veiller remplir tous les champs"
+	} else {
+		Datas.ErrorLog = "veiller remplir tous les champs"
 	}
-
 	http.Redirect(w, r, "/", 302)
-	
 }
 
 func Post(w http.ResponseWriter, r *http.Request) {
@@ -104,7 +112,6 @@ func Post(w http.ResponseWriter, r *http.Request) {
 		}
 
 		Data := UserData{Datas: OnePost, IsAuth: isAuth, User: user, Comments: AllComment}
-		// fmt.Println(Data.Comments)
 		if errPos != nil || errcom != nil || erruser != nil {
 			helper.ErrorPage(w, 500)
 			return
@@ -120,10 +127,10 @@ func Post(w http.ResponseWriter, r *http.Request) {
 	}
 	helper.ErrorPage(w, 404)
 }
-func CheckExtension( ext string) bool{
-	exttention:=[]string{"jpeg","png","gif"}
+func CheckExtension(ext string) bool {
+	exttention := []string{"jpeg", "png", "gif"}
 	for _, v := range exttention {
-		if v==ext{
+		if v == ext {
 			return true
 		}
 	}

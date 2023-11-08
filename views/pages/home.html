@@ -433,7 +433,6 @@ li > label:has(input:checked) {
 
     </main>
     {{ if .IsAuth}}
-
     <div class="modal-main-f" id="modal-f">
         <div class="modal">
             <div class="modal-header">
@@ -469,10 +468,9 @@ li > label:has(input:checked) {
                         </ul>
                     </details>
                 </div>
-        
                 <div class="input-form-m">
                     <label for="postimage">Image</label>
-                    <input type="file" name="postimage" id="postimage" onchange="ValideFile()">
+                    <input type="file" name="postimage" id="postimage" required onchange="ValideFile()">
                     <p id="errormessage" style="display: none; color: red;">{{.ErrorLog}}</p>
                     <div id="imgfile"></div>
                 </div>
@@ -481,14 +479,10 @@ li > label:has(input:checked) {
                     <label for="content-form">Content</label>
                     <textarea required name="content" id="content-form" cols="30" rows="10"></textarea>
                 </div>
-        
                 <button id="submitbtn" class="post-submit" type="submit">Post</button>
             </form>
-            
         </div>
-    </div>
-
-  
+    </div>  
     <style>
       .form-modal {
           max-width: 550px;
@@ -558,7 +552,7 @@ li > label:has(input:checked) {
         submitbtn.disabled=true
         inputfile=fileinput.files[0]
         console.log(inputfile.size)
-        let extlist = ["JPEG","JPG",,"PNG","GIF"]
+        let extlist = ["JPEG","PNG","GIF"]
         let extention = inputfile.name.split('.').pop()
         let imgBlock= document.getElementById('imgfile')
 
