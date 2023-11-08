@@ -386,9 +386,11 @@ li > label:has(input:checked) {
                         {{end}}   
                        </a>
                        <a href="/post/{{.OnePost.ID}}" class="cmt-title">
-                        <div class="imagepost">
-                          <img src="/static/img/posts/{{.OnePost.Image}}" alt="">
-                        </div>
+                        {{ if gt (len .OnePost.Image) 2}}
+                          <div class="imagepost">
+                            <img src="/static/img/posts/{{.OnePost.Image}}" alt="">
+                          </div>
+                        {{end}} 
                       </a>
                       <p class="cmt">
                         {{ if gt (len .OnePost.Content) 300}}
@@ -438,6 +440,10 @@ li > label:has(input:checked) {
             <div class="modal-header">
                 <p class="tilte-modal">
                     New Post
+
+                </p>
+                <p class="alert" style="color: red;">
+                  {{.ErrorLog}}
                 </p>
                 <a class="btn-close" id="close_modal" data-modal-hide="defaultModal">
                     <svg class="w-3 h-3" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none"
@@ -557,7 +563,7 @@ li > label:has(input:checked) {
         let imgBlock= document.getElementById('imgfile')
 
         if (!extlist.includes(extention.toUpperCase())){
-          message.innerHTML="Only JPEG, PNG and GIF is alow"
+          message.innerHTML="Only JPEG, PNG and GIF are allowed"
           message.style.display="block"
           imgBlock.innerHTML=""
         }else if (inputfile.size/1000000>=20){
@@ -573,11 +579,8 @@ li > label:has(input:checked) {
             let img=document.createElement("img")
             img.src=e.target.result
             img.style.width="100px"
-             
-              imgBlock.innerHTML=""
-              imgBlock.appendChild(img) 
-                  
-                  // console.log(e.target.result)
+            imgBlock.innerHTML=""
+            imgBlock.appendChild(img) 
           };
           reader.readAsDataURL(fileinput.files[0]);
       }

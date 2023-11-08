@@ -34,43 +34,46 @@ func Posts(w http.ResponseWriter, r *http.Request) {
 	file, header, errfile := r.FormFile("postimage")
 	user_id, errtu := strconv.Atoi(r.FormValue("user_id"))
 
-	buffer := make([]byte, 512)
-	_, er := file.Read(buffer)
-	if er != nil {
-		fmt.Println(er)
-		helper.ErrorPage(w, 500)
-		return
+	var imagename string
+	if errfile==nil{
+		buffer := make([]byte, 512)
+		_, er := file.Read(buffer)
+		if er != nil {
+			helper.ErrorPage(w, 500)
+			return
+		}
+		file.Seek(0, 0)
+	
+		contentType := http.DetectContentType(buffer)
+		ImgExt:=strings.Split(header.Filename,".")
+		VAlinotdImg:=len(ImgExt)<=1 || !CheckExtension(ImgExt[len(ImgExt)-1]) || len(strings.Split(contentType,"/")[0])<=0 || strings.Split(contentType,"/")[0]  != "image"
+	
+		if VAlinotdImg{
+			helper.ErrorPage(w, http.StatusBadRequest)
+			return
+		}
+		if float64(header.Size/1000000) >= 20.00 {
+			Datas.ErrorLog = "revoire taille du fichier"
+			return
+		}
+	
+		errforc := os.MkdirAll("./static/img/posts", os.ModePerm)
+		imagename := fmt.Sprintf("%d-%s", time.Now().UnixNano(), header.Filename)
+		dst, errcre := os.Create(fmt.Sprintf("./static/img/posts/%s", imagename))
+		if errforc != nil || errcre != nil {
+			helper.ErrorPage(w, 500)
+			return
+		}
+		_, errcopy := io.Copy(dst, file)
+		if errcopy != nil {
+			helper.ErrorPage(w, 500)
+			return
+		}
 	}
-	file.Seek(0, 0)
-
-	contentType := http.DetectContentType(buffer)
-	ImgExt:=strings.Split(header.Filename,".")
-	VAlinotdImg:=len(ImgExt)<=1 || !CheckExtension(ImgExt[len(ImgExt)-1]) || len(strings.Split(contentType,"/")[0])<=0 || strings.Split(contentType,"/")[0]  != "image"
-	fmt.Println(contentType)
-	fmt.Println(VAlinotdImg)
-
-	if errfile != nil || errtu != nil || VAlinotdImg{
+	if errtu != nil{
 		fmt.Println(errfile)
 		fmt.Println(errtu)
 		helper.ErrorPage(w, http.StatusBadRequest)
-		return
-	}
-	if float64(header.Size/1000000) >= 20.00 {
-		Datas.ErrorLog = "revoire taille du fichier"
-		return
-	}
-
-	errforc := os.MkdirAll("./static/img/posts", os.ModePerm)
-	imagename := fmt.Sprintf("%d-%s", time.Now().UnixNano(), header.Filename)
-	dst, errcre := os.Create(fmt.Sprintf("./static/img/posts/%s", imagename))
-
-	if errforc != nil || errcre != nil {
-		helper.ErrorPage(w, 500)
-		return
-	}
-	_, errcopy := io.Copy(dst, file)
-	if errcopy != nil {
-		helper.ErrorPage(w, 500)
 		return
 	}
 
