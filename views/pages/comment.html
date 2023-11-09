@@ -39,9 +39,12 @@
                             {{ .Datas.OnePost.Title }}
                          
                         </a>
+                        {{ if gt (len .Datas.OnePost.Image) 2 }}
                         <div class="imagepost">
                             <img src="/static/img/posts/{{.Datas.OnePost.Image}}" alt="">
-                          </div>
+                        </div>
+                    {{end}} 
+
                     </p>
                         <p class="cmt">
                             {{ .Datas.OnePost.Content }}

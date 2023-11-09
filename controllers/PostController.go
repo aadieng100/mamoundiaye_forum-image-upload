@@ -58,7 +58,7 @@ func Posts(w http.ResponseWriter, r *http.Request) {
 		}
 	
 		errforc := os.MkdirAll("./static/img/posts", os.ModePerm)
-		imagename := fmt.Sprintf("%d-%s", time.Now().UnixNano(), header.Filename)
+		imagename = fmt.Sprintf("%d-%s", time.Now().UnixNano(), header.Filename)
 		dst, errcre := os.Create(fmt.Sprintf("./static/img/posts/%s", imagename))
 		if errforc != nil || errcre != nil {
 			helper.ErrorPage(w, 500)
